@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>CMBverse | Chase Enlowsmith</title>
+        <meta name="description" content="CMBverse: An interactive educational tool for the Cosmic Microwave Background. C. Enlowsmith and G. Montefalcone. Paper in preparation." />
+        <meta name="author" content="Chase Enlowsmith" />
+        <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+        <style>
+            /* Latin Modern: the default LaTeX typeface used by JCAP (GUST Font License, see /assets/fonts). */
+            @font-face { font-family: "LM Roman"; src: url("/assets/fonts/lmroman10-regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+            @font-face { font-family: "LM Roman"; src: url("/assets/fonts/lmroman10-italic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+            @font-face { font-family: "LM Roman"; src: url("/assets/fonts/lmroman10-bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+            @font-face { font-family: "LM Roman"; src: url("/assets/fonts/lmroman10-bolditalic.otf") format("opentype"); font-weight: 700; font-style: italic; font-display: swap; }
+            @font-face { font-family: "LM Roman 12"; src: url("/assets/fonts/lmroman12-bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+            @font-face { font-family: "LM Roman Caps"; src: url("/assets/fonts/lmromancaps10-regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+
+            :root {
+                --ink: #111;
+                --muted: #444;
+                --rule: #111;
+                --link: #04243d;
+            }
+            * { box-sizing: border-box; }
+            html { -webkit-text-size-adjust: 100%; }
+            body {
+                margin: 0;
+                background: #fff;
+                color: var(--ink);
+                font-family: "LM Roman", "Latin Modern Roman", "Computer Modern", Georgia, serif;
+                font-size: 19px;
+                line-height: 1.45;
+                font-kerning: normal;
+                font-variant-ligatures: common-ligatures;
+            }
+            a { color: var(--link); }
+            .page {
+                max-width: 44rem;
+                margin: 0 auto;
+                padding: 1.75rem 1rem 4rem;
+            }
+
+            /* Back link to the main site */
+            .back {
+                display: inline-block;
+                font-family: "LM Roman Caps", "LM Roman", serif;
+                font-size: 0.95rem;
+                letter-spacing: 0.03em;
+                text-decoration: none;
+                color: var(--muted);
+            }
+            .back:hover { color: var(--link); text-decoration: underline; }
+
+            /* Header: logo with the CMB map, then the two buttons */
+            .masthead { text-align: center; margin: 1.75rem 0 2.25rem; }
+            .masthead img {
+                display: block;
+                width: 100%;
+                max-width: 640px;
+                height: auto;
+                margin: 0 auto;
+            }
+            .actions {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                margin-top: 1.5rem;
+            }
+            .btn {
+                display: inline-block;
+                font-size: 1rem;
+                letter-spacing: 0.02em;
+                padding: 0.5rem 1.2rem;
+                border: 1px solid var(--link);
+                border-radius: 2px;
+                text-decoration: none;
+                line-height: 1.2;
+            }
+            .btn-solid { background: var(--link); color: #fff; }
+            .btn-solid:hover { background: #0a3a60; }
+            .btn-muted { color: #777; border-color: #aaa; cursor: default; }
+
+            /* JCAP-style front matter */
+            .rule { border: 0; border-top: 0.5px solid var(--rule); margin: 0 0 1.75rem; }
+            h1 {
+                font-family: "LM Roman 12", "LM Roman", serif;
+                font-weight: 700;
+                font-size: 1.75rem;
+                line-height: 1.2;
+                margin: 0 0 1.25rem;
+            }
+            .authors { font-weight: 700; font-size: 1.05rem; margin: 0 0 0.75rem; }
+            .authors a { color: inherit; text-decoration: none; }
+            .authors a:hover { text-decoration: underline; }
+            sup { font-size: 0.68em; line-height: 0; font-weight: 400; }
+            .affil { font-style: italic; font-size: 0.9rem; line-height: 1.4; margin: 0 0 0.35rem; color: var(--ink); }
+            .affil sup { font-style: normal; }
+            .affils { margin-bottom: 2rem; }
+            .abstract {
+                font-size: 0.95rem;
+                margin: 0 2rem;
+                text-align: justify;
+                hyphens: manual;
+            }
+            .abstract strong { margin-right: 0.35em; }
+            .meta { font-size: 0.95rem; margin: 1.25rem 2rem 0; }
+            .meta p { margin: 0 0 0.3rem; }
+            .meta strong { font-weight: 700; }
+            .updated { font-size: 0.85rem; color: #666; margin-top: 3.5rem; text-align: center; }
+
+            @media (max-width: 576px) {
+                body { font-size: 17px; }
+                h1 { font-size: 1.45rem; }
+                .abstract, .meta { margin-left: 0; margin-right: 0; }
+                .abstract { text-align: left; }
+            }
+        </style>
+    </head>
+    <body>
+        <main class="page">
+            <a class="back" href="/">&larr; Chase Enlowsmith</a>
+
+            <header class="masthead">
+                <img src="/assets/img/cmbverse_wordmark.webp" width="1400" height="208" alt="CMBverse, lettered with a map of the cosmic microwave background" />
+                <div class="actions">
+                    <a class="btn btn-solid" href="https://gabrielemontefalcone.com/CMBverse/" target="_blank" rel="noopener">Try CMBverse</a>
+                    <!-- When the arXiv ID exists, replace the span below with:
+                    <a class="btn" href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">arXiv:XXXX.XXXXX</a>
+                    -->
+                    <span class="btn btn-muted" aria-disabled="true">arXiv: coming soon</span>
+                </div>
+            </header>
+
+            <hr class="rule" />
+
+            <article>
+                <h1>CMBverse: An interactive educational tool for the Cosmic Microwave Background</h1>
+
+                <p class="authors">
+                    <a href="/">Chase Enlowsmith</a><sup>a</sup> and Gabriele Montefalcone<sup>a,b,c</sup>
+                </p>
+
+                <div class="affils">
+                    <p class="affil"><sup>a</sup>Texas Center for Cosmology and Astroparticle Physics, Weinberg Institute for Theoretical Physics, Department of Physics, The University of Texas at Austin, Austin, TX 78712, USA</p>
+                    <p class="affil"><sup>b</sup>Department of Physics, University of Wisconsin, Madison, WI 53703, USA</p>
+                    <p class="affil"><sup>c</sup>Wisconsin IceCube Particle Astrophysics Center (WIPAC), University of Wisconsin, Madison, WI 53703, USA</p>
+                </div>
+
+                <p class="abstract">
+                    <strong>Abstract.</strong>
+                    The power spectra of the cosmic microwave background (CMB) are central to cosmology courses
+                    but hard for students to connect to the underlying physics. Interactive tools that let students
+                    vary the cosmological parameters have been limited by the storage of precomputed spectra or by
+                    Einstein&ndash;Boltzmann solvers that take seconds per call. We present CMBverse, a free website that
+                    pairs explanations of the physics with spectra that update live as students drag parameter sliders.
+                    Its home page draws the temperature and polarization spectra (TT, TE, and EE) for all six &Lambda;CDM
+                    parameters, and nine further pages, with 13 live graphs in total, each focus on one physical effect or
+                    parameter degeneracy, and together they extend to spatial curvature, extra relativistic species, the
+                    helium fraction, neutrino masses, and primordial gravitational waves. The site runs on neural-network
+                    emulators of the Boltzmann code CLASS, trained with a modified version of CONNECT. Unlike
+                    emulators built for parameter inference, which concentrate their accuracy near the best fit, ours
+                    are trained to remain accurate out to the corners of the parameter space. Against fresh CLASS
+                    runs at 200 test cosmologies, the 90% envelope of the error averages 0.2&ndash;0.7% of the spectrum&rsquo;s
+                    root-mean-square amplitude, exceeding 1% only in TE near the first acoustic peaks (at most 2.6%)
+                    and in TT at the quadrupole. Along the page sliders, it exceeds 1% only on three graphs (at most
+                    3.3%).
+                </p>
+
+                <div class="meta">
+                    <!-- Update when the arXiv version is announced, e.g.
+                    <p><strong>ArXiv ePrint:</strong> <a href="https://arxiv.org/abs/XXXX.XXXXX">XXXX.XXXXX</a></p>
+                    -->
+                    <p><strong>ArXiv ePrint:</strong> in preparation; submission planned for December 2026</p>
+                </div>
+            </article>
+
+            <p class="updated">Last updated December 14, 2026</p>
+        </main>
+    </body>
+</html>
